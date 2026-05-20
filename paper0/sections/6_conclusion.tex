@@ -1,0 +1,7 @@
+\section{Conclusion}
+
+We studied lesion-aware post-hoc watermark adaptation for traceable AI-generated medical images.
+The proposed decode-gated controller wraps a frozen TrustMark backbone and selects residual candidates that reduce lesion ROI distortion while preserving clean and attacked decode gates.
+On ISIC validation100, the method improves JPEG-70 decode and lowers lesion ROI MSE over plain mask scaling at matched clean decode, but increases background distortion and slightly worsens lesion-proxy stability.
+This supports a conditional BIBM method/application paper, not a diagnostic-safety claim.
+Future work should evaluate stronger clinical proxies, richer medical modalities, and generator-integrated/post-hoc hybrid designs.

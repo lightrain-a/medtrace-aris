@@ -1,0 +1,7 @@
+Completed one sidecar hygiene action.
+
+Updated [.aris/EXECUTION_SNAPSHOT.md](/home/wyt/code/medtrace-aris/.aris/EXECUTION_SNAPSHOT.md) to remove the stale “launching-sidecar / validation100 active” handoff and replace it with verified complete-state guidance. Added [.aris/logs/rounds/2026-05-10_1238_sidecar_snapshot_hygiene.md](/home/wyt/code/medtrace-aris/.aris/logs/rounds/2026-05-10_1238_sidecar_snapshot_hygiene.md) with the evidence and next action.
+
+Evidence checked on `232`: no tmux sessions, no MedTrace evaluator process beyond the check command, and `validation100` `progress.json` remains `complete` `100/100` at `2026-05-10T02:54:56+08:00`.
+
+No experiments were launched, stopped, migrated, or duplicated. No claim boundary changed, so Claude review was not invoked.

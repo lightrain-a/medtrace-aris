@@ -1,0 +1,47 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  node distance=7mm and 9mm,
+  box/.style={draw=black!70, rounded corners=3pt, line width=0.6pt, align=center, minimum height=9mm, minimum width=25mm, fill=white},
+  data/.style={box, fill=blue!7},
+  frozen/.style={box, fill=gray!12},
+  pool/.style={box, fill=orange!10, minimum width=31mm},
+  gate/.style={box, fill=green!10, minimum width=29mm},
+  finalout/.style={box, fill=cyan!10},
+  arrow/.style={-{Latex[length=2.0mm]}, line width=0.55pt, draw=black!75},
+  note/.style={align=center, font=\sffamily\scriptsize, text=black!70}
+]
+\node[data] (x) {Medical\\image $x$};
+\node[data, below=of x] (m) {Protected\\mask $M$};
+\node[data, below=of m] (p) {Payload\\$p$};
+
+\node[frozen, right=13mm of x] (enc) {Frozen\\TrustMark\\encoder};
+\node[frozen, below=8mm of enc] (res) {Backbone\\residual $r$};
+
+\node[pool, right=13mm of enc] (pool) {Candidate residual pool\\
+\scriptsize vanilla, naive mask,\\[-1pt]
+\scriptsize redistribution, boundary, LCDP};
+\node[gate, right=13mm of pool] (gate) {Decode gate\\
+\scriptsize frozen decoder under\\[-1pt]
+\scriptsize clean + JPEG70};
+\node[finalout, right=13mm of gate] (sel) {Selected\\watermarked\\image $x^\ast$};
+
+\node[box, fill=red!6, below=11mm of gate, minimum width=45mm] (score) {Protected-region score\\
+\scriptsize ROI MSE, boundary MSE, PDR};
+
+\draw[arrow] (x) -- (enc);
+\draw[arrow] (p.east) -| (enc.south);
+\draw[arrow] (enc) -- node[note, above] {embed} (pool);
+\draw[arrow] (m.east) -| (pool.south);
+\draw[arrow] (res) -- (pool);
+\draw[arrow] (pool) -- node[note, above] {test candidates} (gate);
+\draw[arrow] (gate) -- node[note, above] {feasible set} (sel);
+\draw[arrow] (score.north) -- node[note, right] {choose lowest\\protected distortion} (gate.south);
+
+\node[fit=(enc)(res), draw=black!30, rounded corners=4pt, inner sep=4pt, label={[note]above:frozen backbone}] {};
+\node[fit=(pool)(gate)(score), draw=black!30, rounded corners=4pt, inner sep=5pt, label={[note]above:MedTrace adaptation layer}] {};
+\end{tikzpicture}
+\end{document}

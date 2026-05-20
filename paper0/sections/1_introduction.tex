@@ -1,0 +1,34 @@
+\section{Introduction}
+
+Invisible watermarking is becoming a core mechanism for provenance and traceability in synthetic imagery.
+In medicine, however, a robust watermark is not automatically safe: a perturbation that is visually mild at the image level can still overlap a lesion boundary, pigment network, or other diagnostically relevant structure.
+This creates a practical tension for AI-generated medical images.
+Provenance marks are useful for audit trails and content governance, but the mark must not be evaluated only by global PSNR or whole-image visual quality.
+
+Most robust image watermarking systems are designed as generic image tools.
+TrustMark, for example, provides a strong post-hoc encoder/decoder and robustness under common distortions, but it does not distinguish lesion regions from background skin~\cite{bui2023trustmarkuniversalwatermarkingarbitrary}.
+Conversely, recent pathology-aware watermarking for medical synthesis can use generator internals or diffusion attention maps~\cite{kim2025pathologyawareadaptivewatermarkingtextdriven}.
+That path is powerful when the generator is available, but it does not cover already generated or third-party medical images.
+We target this deployment gap: adapt a frozen post-hoc watermarker using an externally supplied lesion mask and decoder feedback, without modifying the image generator or watermark model.
+
+The central idea is simple.
+Given a clean image $\img$, lesion mask $\mask$, payload $\payload$, and baseline watermarked image $\basewm=\encode(\img,\payload)$, we search over structured residual maps.
+Candidates suppress residual energy inside a soft lesion ROI, optionally allow bounded energy in the region of non-interest (RONI), and are accepted only if the frozen decoder recovers the payload after the selected attacks.
+This makes the method a decode-gated operating-point selector rather than a new watermark backbone or an optimal projection algorithm.
+
+Our experiments show why this conservative framing matters.
+On ISIC 2018 validation images~\cite{codella2019skinlesionanalysismelanoma}, the proposed proxy-aware operating point reduces lesion ROI MSE and improves JPEG-70 decode over plain lesion-mask scaling at matched clean decode.
+At the same time, it increases background distortion and slightly worsens deterministic and learned lesion-proxy stability.
+We therefore present the method as an ROI-prioritized robustness trade-off, not as diagnostic preservation or clinical safety.
+
+This paper makes three contributions:
+
+\begin{itemize}
+    \item We formulate decode-gated lesion-aware post-hoc watermark adaptation for traceable medical imagery, using a frozen robust watermarker and externally supplied lesion masks.
+    \item We provide a BIBM-oriented evaluation package that pairs decode robustness with lesion ROI distortion, RONI/background cost, deterministic proxy drift, learned segmenter audit, and exact companion tables.
+    \item We report a bounded generated-dermoscopy scope check on Cancer-Net SCa-Synth~\cite{tai2024cancernetscasynthopenaccess}, while explicitly separating pseudo-mask scope evidence from clinical preservation evidence.
+\end{itemize}
+
+The paper deliberately avoids stronger claims.
+It does not claim Pareto dominance over all mask-scaling controls, diagnostic preservation, or generic non-medical superiority.
+Instead, it asks a narrower and more actionable question: can a frozen post-hoc watermarker be moved to a better lesion-ROI decode operating point under explicit biomedical reporting constraints?

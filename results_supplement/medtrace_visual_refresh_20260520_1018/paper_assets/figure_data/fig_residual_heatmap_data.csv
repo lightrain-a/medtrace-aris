@@ -1,0 +1,6 @@
+case,image_id,audit_dir,shared_residual_vmax
+1,ISIC_0000004,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000004,4.0
+2,ISIC_0000008,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000008,4.0
+3,ISIC_0000012,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000012,4.0
+4,ISIC_0000015,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000015,4.0
+5,ISIC_0000018,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000018,4.0

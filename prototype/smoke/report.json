@@ -1,0 +1,137 @@
+{
+  "payload_bits_prefix": "10000001000011100000100100010111",
+  "baseline_decode_present": true,
+  "baseline_decode_match": true,
+  "ours_decode_present": true,
+  "ours_decode_match": true,
+  "removed_decode_present": false,
+  "removed_decode_match": false,
+  "mask_source": "prototype/assets/ripley_mask.png",
+  "baseline_metrics": {
+    "psnr": 51.528878699397005,
+    "ssim": 0.9994977116584778,
+    "roi_mse": 0.8103397939038526,
+    "bg_mse": 0.4065912486523416,
+    "roi_energy_fraction": 0.22480872076840855
+  },
+  "ours_metrics": {
+    "psnr": 45.869070532501844,
+    "ssim": 0.9992638230323792,
+    "roi_mse": 0.44415745594135325,
+    "bg_mse": 1.8613018283383629,
+    "roi_energy_fraction": 0.04923451911385989
+  },
+  "num_candidates": 10,
+  "candidate_grid": [
+    {
+      "beta": 0.0,
+      "wm_strength": 0.8,
+      "decode_present": false,
+      "decode_match": false,
+      "psnr": 52.24082497019013,
+      "ssim": 0.9996239542961121,
+      "roi_mse": 0.001648095548046774,
+      "bg_mse": 0.44365177694569613,
+      "roi_energy_fraction": 0.0015970280682729937
+    },
+    {
+      "beta": 0.1,
+      "wm_strength": 0.8,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 52.27236799423836,
+      "ssim": 0.9996232986450195,
+      "roi_mse": 0.010369226705109036,
+      "bg_mse": 0.4391865426873031,
+      "roi_energy_fraction": 0.026011224601022107
+    },
+    {
+      "beta": 0.2,
+      "wm_strength": 0.8,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 52.28210681240883,
+      "ssim": 0.9996201395988464,
+      "roi_mse": 0.03512164718749211,
+      "bg_mse": 0.4346444601656496,
+      "roi_energy_fraction": 0.049939252800823716
+    },
+    {
+      "beta": 0.4,
+      "wm_strength": 0.8,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 52.225849701957614,
+      "ssim": 0.999605655670166,
+      "roi_mse": 0.132727312855798,
+      "bg_mse": 0.42636113656392843,
+      "roi_energy_fraction": 0.09634160011043372
+    },
+    {
+      "beta": 0.6,
+      "wm_strength": 0.8,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 52.0737090141198,
+      "ssim": 0.999580442905426,
+      "roi_mse": 0.2944661244588735,
+      "bg_mse": 0.4190154993380044,
+      "roi_energy_fraction": 0.1408532911489496
+    },
+    {
+      "beta": 0.0,
+      "wm_strength": 1.0,
+      "decode_present": false,
+      "decode_match": false,
+      "psnr": 51.215808116114125,
+      "ssim": 0.999537467956543,
+      "roi_mse": 0.0021905462772408364,
+      "bg_mse": 0.5617359803818702,
+      "roi_energy_fraction": 0.0016695646755417993
+    },
+    {
+      "beta": 0.1,
+      "wm_strength": 1.0,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 51.233960594145046,
+      "ssim": 0.9995363354682922,
+      "roi_mse": 0.014132335292789596,
+      "bg_mse": 0.5576772790637443,
+      "roi_energy_fraction": 0.027969870488831126
+    },
+    {
+      "beta": 0.2,
+      "wm_strength": 1.0,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 51.22802369512118,
+      "ssim": 0.9995316863059998,
+      "roi_mse": 0.04800968105867897,
+      "bg_mse": 0.5535776211854592,
+      "roi_energy_fraction": 0.05350989935123102
+    },
+    {
+      "beta": 0.4,
+      "wm_strength": 1.0,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 51.13806871957485,
+      "ssim": 0.9995118975639343,
+      "roi_mse": 0.18157721769330112,
+      "bg_mse": 0.546125903342268,
+      "roi_energy_fraction": 0.10238190589433886
+    },
+    {
+      "beta": 0.6,
+      "wm_strength": 1.0,
+      "decode_present": true,
+      "decode_match": true,
+      "psnr": 50.95163750663919,
+      "ssim": 0.9994778633117676,
+      "roi_mse": 0.40289277879715996,
+      "bg_mse": 0.5394412924914932,
+      "roi_energy_fraction": 0.14850754670470753
+    }
+  ]
+}

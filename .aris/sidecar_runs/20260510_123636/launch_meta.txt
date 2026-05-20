@@ -1,0 +1,6 @@
+run_dir=/home/wyt/code/medtrace-aris/.aris/sidecar_runs/20260510_123636
+pid=3508123
+session=aris_sidecar_20260510_123636
+started_at=2026-05-10T12:36:39+08:00
+trigger=sidecar_continue
+prompt=/home/wyt/code/medtrace-aris/.aris/continue_sidecar.md

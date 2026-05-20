@@ -1,0 +1,31 @@
+\section{Related Work}
+
+\paragraph{Robust post-hoc watermarking.}
+TrustMark is a robust invisible watermarking system for arbitrary-resolution images and provides the frozen backbone used in this work~\cite{bui2023trustmarkuniversalwatermarkingarbitrary}.
+Other provenance-oriented systems, such as InvisMark~\cite{xu2024invismarkinvisiblerobustwatermarking}, and classical DWT/DCT implementations provide useful context, but they remain generic image watermarking tools.
+Our focus is not a new encoder/decoder; it is a medical adapter wrapped around a post-hoc watermarker whose decoder is treated as a black box.
+
+\paragraph{Localized and semantic watermarking.}
+Recent work makes clear that spatially aware watermarking is no longer a novelty by itself.
+WAM studies localized messages that can be recovered from edited regions~\cite{DBLP:conf/iclr/SanderFDFD25}, MaskWM uses explicit masks for image watermarking~\cite{hu2025maskimagewatermarking}, and SEAL conditions verification on image semantics~\cite{arabi2025sealsemanticawareimage}.
+These papers motivate localized evaluation and stronger ablations.
+Our distinction is the low-cost medical post-hoc setting: we do not train a new watermarker, and we report lesion ROI, background/RONI, and proxy metrics around a frozen backbone.
+
+\paragraph{Medical watermarking and ROI/RONI reporting.}
+Medical watermarking has long recognized ROI/RONI separation.
+Classical methods use protected regions, reversible embedding, or region-specific distortion budgets to preserve diagnostic content~\cite{Aherrahrou_2015,Singh_2025}.
+This prior art prevents an overbroad novelty claim: lesion masks alone are not new.
+It also imposes a reporting obligation.
+Moving residual energy away from the lesion does not remove distortion; it shifts cost toward background or RONI regions.
+Accordingly, our main table reports lesion ROI MSE together with background MSE and PSNR.
+
+\paragraph{Medical AI watermarking.}
+MIAD-MARK studies medical-image adversarial watermarking to prevent unauthorized AI over-analysis~\cite{wei2023preventingunauthorizedaioveranalysis}.
+That goal differs from ours: we seek traceability while avoiding unnecessary lesion-region distortion.
+MedSign is the closest conceptual comparator because it explicitly uses pathology awareness for text-driven medical image synthesis~\cite{kim2025pathologyawareadaptivewatermarkingtextdriven}.
+MedSign, however, is generator-integrated, whereas our method is designed for already generated images and does not require access to diffusion attention maps or generator weights.
+
+\paragraph{Generated dermoscopy data.}
+The title-level generated-image scope is supported by Cancer-Net SCa-Synth, an open synthetic skin lesion dataset generated for skin cancer classification research~\cite{tai2024cancernetscasynthopenaccess}.
+In this paper it is used only as a bounded applicability check.
+The public staged repository provides generated images but not lesion segmentation ground truth, so our synthetic ROI metrics use deterministic pseudo masks and are not treated as clinical evidence.

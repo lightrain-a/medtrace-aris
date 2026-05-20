@@ -1,0 +1,66 @@
+\section{Method}
+
+\subsection{Problem Setup}
+
+Let $\img \in [0,255]^{H\times W\times 3}$ be an image, $\mask \in \{0,1\}^{H\times W}$ a lesion mask, and $\payload$ a binary payload.
+A frozen watermark encoder produces $\basewm=\encode(\img,\payload)$ and a frozen decoder $\decode(\cdot)$ attempts to recover the payload from a clean or attacked image.
+The goal is to construct a post-processed watermarked image $\wmimg$ that reduces lesion-region distortion while retaining decode reliability.
+
+We evaluate distortion using a soft lesion map $\softmask \in [0,1]^{H\times W}$ derived from $\mask$ by dilation and smoothing.
+Hard ROI and background metrics are computed from the thresholded soft map.
+For any candidate $\wmimg$, the residual is
+\begin{equation}
+    \residual = \wmimg - \img.
+\end{equation}
+The ROI MSE measures distortion inside the lesion region; background MSE measures the RONI cost.
+
+\subsection{Candidate Families}
+
+The baseline control is plain lesion-mask scaling.
+For a baseline residual $\residual_0=\basewm-\img$ and attenuation $\beta$, it keeps background residual unchanged and suppresses lesion residual:
+\begin{equation}
+    \wmimg_{\mathrm{plain}} =
+    \img + \beta \softmask \residual_0 + (1-\softmask)\residual_0.
+\end{equation}
+
+The proposed LCDP candidate family adds bounded residual-budget controls.
+Each candidate is parameterized by attenuation $\beta$, watermark strength $\alpha$, background gain $g$, residual cap $c$, and texture/JND gain $t$.
+After encoding at strength $\alpha$, the residual is spatially scaled, optionally amplified in background regions, and clipped by a texture-weighted cap.
+The candidate is not accepted because it optimizes a closed-form objective; it is accepted only when the frozen decoder verifies the payload under the hard decode gates.
+
+\subsection{Decode-Gated Selection}
+
+For each image we evaluate a candidate pool $\mathcal{C}$.
+Let $\mathcal{A}_{\mathrm{hard}}$ be the hard attack set used for selection, here clean decoding and JPEG-70.
+The feasible set is
+\begin{equation}
+    \mathcal{F} =
+    \left\{
+    c \in \mathcal{C} :
+    \decode(a(c)) = \payload,\ \forall a \in \mathcal{A}_{\mathrm{hard}}
+    \right\}.
+\end{equation}
+Proxy-aware variants additionally reject candidates whose deterministic lesion-proxy Jaccard drop exceeds a threshold.
+Among feasible candidates, we select the one with lowest ROI MSE, using background MSE and PSNR only as tie-breakers.
+
+\begin{algorithm}[t]
+\caption{Decode-gated lesion-aware post-hoc adaptation}
+\label{alg:lcdp}
+\begin{algorithmic}[1]
+\STATE Encode $\basewm=\encode(\img,\payload)$ with the frozen watermarker.
+\STATE Build a soft lesion map $\softmask$ from mask $\mask$.
+\STATE Generate plain-scaling, redistribution, and LCDP residual candidates.
+\FOR{candidate $c$ in the candidate pool}
+    \STATE Decode $c$ and each hard-attacked version $a(c)$.
+    \STATE Optionally compute deterministic lesion-proxy drift.
+\ENDFOR
+\STATE Keep candidates passing clean, attack, and optional proxy gates.
+\STATE Return the feasible candidate with lowest ROI MSE.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Claim Boundary}
+
+This algorithm is deliberately described as a black-box selector.
+It does not prove optimality, and it does not certify diagnostic preservation.
+Its role is to expose a practical operating point: lower lesion-region distortion and stronger JPEG robustness than plain lesion-mask scaling, with the background and proxy costs reported explicitly.

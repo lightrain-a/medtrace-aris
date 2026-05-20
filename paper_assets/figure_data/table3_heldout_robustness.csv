@@ -1,0 +1,7 @@
+method,blur1_edr,contrast110_edr,crop95_edr,hist_eq_edr,jpeg50_edr,jpeg70_edr,jpeg90_edr,noise4_edr,resize50_edr,rotation-5_edr,rotation5_edr
+vanilla_trustmark,0.996,0.994,1.0,0.554,0.982,0.986,0.99,0.998,0.998,0.0,0.0
+dwt_dct_svd,1.0,0.788,0.0,0.142,0.854,0.996,1.0,1.0,1.0,0.0,0.0
+dwt_dct_svd_mask_adaptation,1.0,0.756,0.0,0.026,0.81,0.992,1.0,1.0,1.0,0.0,0.0
+naive_mask_adaptation,0.954,0.914,0.952,0.206,0.644,0.97,0.906,0.932,0.952,0.0,0.0
+full_medtrace,0.97,0.912,0.958,0.188,0.6,0.994,0.894,0.924,0.962,0.0,0.0
+full_medtrace_jpeg50_gate,0.982,0.942,0.982,0.222,0.992,0.992,0.936,0.97,0.98,0.0,0.0

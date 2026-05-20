@@ -1,0 +1,13 @@
+dataset,method,pdr,pdr_reduction_percent,notes
+ISIC500,vanilla_trustmark,0.4231378066821066,0.0,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+ISIC500,dwt_dct_svd,0.3177798624896943,24.899203646807486,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+ISIC500,dwt_dct_svd_mask_adaptation,0.143000195388768,66.204817170544,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+ISIC500,naive_mask_adaptation,0.3375823244555018,20.219295197812613,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+ISIC500,full_medtrace,0.3418094114375143,19.220309308284612,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+ISIC500,full_medtrace_jpeg50_gate,0.3447758798391117,18.519244937587526,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+Kvasir-SEG,vanilla_trustmark,0.24797181033315682,0.0,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+Kvasir-SEG,naive_mask_adaptation,0.16560611469572897,33.21574961555804,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+Kvasir-SEG,dwt_dct_svd,0.17397066656845775,29.84256301765775,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+Kvasir-SEG,dwt_dct_svd_mask_adaptation,0.06945111306707381,71.99233534902037,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+Kvasir-SEG,full_medtrace,0.16066219180740438,35.20949353414391,PDR is a secondary allocation ratio and is not used alone to judge method quality.
+Kvasir-SEG,full_medtrace_jpeg50_gate,0.16366799398945492,33.99733874202776,PDR is a secondary allocation ratio and is not used alone to judge method quality.

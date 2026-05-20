@@ -1,0 +1,13 @@
+dataset,method,metric,reduction_percent
+ISIC500,naive_mask_adaptation,ROI MSE,51.21449708125026
+ISIC500,naive_mask_adaptation,Boundary MSE,36.0819375148582
+ISIC500,full_medtrace,ROI MSE,52.75516816831043
+ISIC500,full_medtrace,Boundary MSE,39.178123687288064
+ISIC500,full_medtrace_jpeg50_gate,ROI MSE,49.3664890803542
+ISIC500,full_medtrace_jpeg50_gate,Boundary MSE,35.99831842991914
+Kvasir-SEG,naive_mask_adaptation,ROI MSE,73.25861135980998
+Kvasir-SEG,naive_mask_adaptation,Boundary MSE,60.31508691116676
+Kvasir-SEG,full_medtrace,ROI MSE,74.96766353169323
+Kvasir-SEG,full_medtrace,Boundary MSE,60.769144293511026
+Kvasir-SEG,full_medtrace_jpeg50_gate,ROI MSE,73.15153397388792
+Kvasir-SEG,full_medtrace_jpeg50_gate,Boundary MSE,58.84986218635709

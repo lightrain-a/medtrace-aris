@@ -1,0 +1,28 @@
+\section{Discussion}
+
+\paragraph{What the result supports.}
+The validation100 result supports a bounded method/application claim for BIBM: a frozen post-hoc watermarker can be adapted with lesion masks and decode gates to obtain a better lesion ROI/JPEG-70 operating point than plain lesion-mask scaling.
+The result is useful because it is generator-agnostic, requires no watermark-model retraining, and can be applied after image generation.
+
+\paragraph{What the result does not support.}
+The method is not clinically certified.
+Both deterministic and learned proxy audits are slightly worse than plain scaling, and background distortion increases.
+This is the central paper boundary.
+The correct wording is that LCDP reduces lesion-region distortion and improves JPEG-70 decode at a matched clean-decode operating point, while shifting more distortion to the background and slightly worsening proxy stability.
+
+\paragraph{Relation to stronger watermarking systems.}
+Vanilla TrustMark remains stronger when the objective is generic decode robustness.
+Our method deliberately sacrifices some generic robustness and background fidelity to protect lesion ROI.
+Similarly, generator-integrated pathology-aware methods such as MedSign can access internal synthesis signals that are unavailable in our post-hoc setting.
+These approaches should be viewed as complementary deployment options.
+
+\paragraph{Limitations.}
+The main evidence is dermoscopy-only and uses externally supplied lesion masks.
+The learned segmenter audit is intentionally cheap and bounded, not a clinical reader study.
+The synthetic generated-image check uses pseudo masks because public SCa-Synth segmentation labels are not available in the staged source.
+Finally, broad generic generalization is not supported by the DIV2K32 sanity check, where vanilla TrustMark retained much stronger decode.
+
+\paragraph{Reproducibility.}
+All experiment outputs are written under `/data/wyt/datasets/medtrace-aris/eval/`.
+The main validation100 package contains per-image metrics, candidate rows, bootstrap intervals, robustness curves, runtime telemetry, figures, and exact companion tables.
+The SCa-Synth subset records the upstream tree SHA and per-image source manifest.

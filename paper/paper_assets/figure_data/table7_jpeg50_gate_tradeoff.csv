@@ -1,0 +1,3 @@
+method,selection_gate,clean_edr,jpeg70_edr,jpeg50_edr,roi_mse,boundary_mse,pdr,psnr,infeasible_rate,safe_candidate_used_rate,avg_num_candidates_pass_gate,avg_num_candidates_pass_jpeg50_gate
+full_medtrace,clean+jpeg70,0.994,0.994,0.6,1.655599210590332,1.5334438746676669,0.3418094114375143,46.49801447609083,0.006,0.5,39.902,36.81
+full_medtrace_jpeg50_gate,clean+jpeg70+jpeg50,0.992,0.992,0.992,1.7743485892091635,1.6136132674939996,0.3447758798391117,46.28925167514557,0.008,0.404,39.902,36.81

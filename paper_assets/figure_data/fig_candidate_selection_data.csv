@@ -1,0 +1,8 @@
+dataset,variant,candidate_type,generated_count,clean_pass_count,jpeg70_pass_count,gate_pass_count,selected_count,selected_ratio,roi_mse_mean,boundary_mse_mean,pdr_mean,label
+isic,full_medtrace,naive_mask_adaptation,5000,2549,2291,2255,250,0.5,1.398455928230104,1.4694246458350757,0.3079633222870558,Naive
+isic,full_medtrace,lcdp_safe_bg,6000,5520,5148,5132,100,0.2,2.70952111293426,1.98867706528471,0.3931258827676724,LCDP safe-bg
+isic,full_medtrace,boundary_aware,5000,2639,2389,2360,60,0.12,1.434793038507553,1.7656639759527537,0.3061677679363656,Boundary
+isic,full_medtrace,energy_redistribution,10000,5074,4547,4472,58,0.116,1.4356834518543249,1.639613293929497,0.2554885232361357,Energy redist.
+isic,full_medtrace,lcdp_cap,3000,2793,2629,2619,26,0.052,2.7776560754311017,2.309725033593986,0.3927203664491282,LCDP cap
+isic,full_medtrace,vanilla,500,500,493,493,3,0.006,3.504296970488602,2.521204486990108,0.4231378066821066,Vanilla
+isic,full_medtrace,none,0,0,0,0,3,0.006,,,,None

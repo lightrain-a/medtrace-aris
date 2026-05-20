@@ -1,0 +1,108 @@
+\section{Experiments}
+
+\subsection{Setup}
+
+The primary evaluation uses ISIC 2018 Task 1 dermoscopy images and segmentation masks~\cite{codella2019skinlesionanalysismelanoma}.
+The main scale-up split contains 100 validation images resized to at most 1024 pixels on the longer side.
+We compare vanilla TrustMark, plain lesion-mask scaling, a texture redistribution variant, and proxy-aware LCDP thresholds.
+The hard selection attack is JPEG-70; additional attacks are decoded for reporting.
+Metrics include exact clean decode, JPEG decode rates, lesion ROI MSE, background MSE, PSNR, SSIM, residual energy fraction, deterministic lesion-proxy Jaccard drift, and a learned TinyUNet segmenter audit.
+
+\subsection{Main Validation100 Result}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_main_boundary_bubble.pdf}
+    \caption{Validation100 operating points. The desired direction is lower lesion ROI MSE and higher JPEG-70 decode, while bubble size reflects clean decode. Exact values are reported in \cref{tab:main}.}
+    \label{fig:boundary}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Validation100 operating points. Lower ROI MSE and background MSE are better; higher decode and PSNR are better.}
+\label{tab:main}
+\scriptsize
+\begin{tabular}{lrrrrrr}
+\toprule
+Method & Clean & JPEG70 & ROI MSE & BG MSE & PSNR & Proxy drop\\
+\midrule
+TrustMark & 0.99 & 0.84 & 0.8916 & 0.6286 & 49.63 & 0.0009\\
+Plain mask & 0.93 & 0.57 & 0.4244 & 0.5817 & 50.80 & 0.0011\\
+Redistribution & 0.91 & 0.52 & 0.4454 & 1.5048 & 48.18 & 0.0059\\
+LCDP 0.001 & 0.93 & 0.58 & 0.3785 & 0.7442 & 50.45 & 0.0014\\
+LCDP 0.002 & 0.93 & 0.68 & 0.3885 & 0.7656 & 50.28 & 0.0014\\
+LCDP 0.005 & 0.93 & 0.77 & 0.3793 & 0.8188 & 50.09 & 0.0017\\
+LCDP 0.01 & 0.93 & 0.80 & 0.3809 & 0.8487 & 49.95 & 0.0019\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The selected primary operating point is LCDP with proxy-drop threshold 0.005.
+Compared with plain mask scaling, it keeps clean decode matched at 0.93, improves JPEG-70 decode from 0.57 to 0.77, and lowers ROI MSE from 0.4244 to 0.3793.
+Paired bootstrap intervals support this effect: JPEG-70 decode improves by 0.20 with 95\% CI [0.13, 0.29], and ROI MSE changes by -0.045 with 95\% CI [-0.075, -0.014].
+
+The cost is also clear.
+Background MSE increases by 0.237 with CI [0.151, 0.327], PSNR drops by 0.703 dB with CI [-1.058, -0.336], and clean-proxy Jaccard is slightly lower.
+Thus the correct interpretation is an ROI-prioritized trade-off, not an overall image-quality improvement.
+
+\subsection{Robustness Curves}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_main_jpeg_robustness_curve.pdf}
+    \caption{JPEG robustness curves on validation100. Proxy-aware LCDP improves the JPEG-70 operating point relative to plain lesion-mask scaling, while vanilla TrustMark remains strongest in generic robustness because it does not suppress lesion residuals.}
+    \label{fig:jpeg}
+\end{figure}
+
+The JPEG curve shows the trade-off across quality factors.
+Vanilla TrustMark remains the strongest generic decoder, with JPEG-70 decode 0.84.
+Plain mask scaling reduces lesion distortion but drops JPEG-70 decode to 0.57.
+LCDP 0.005 recovers JPEG-70 decode to 0.77 while retaining lower ROI MSE than plain scaling.
+This confirms that the method is not a generic robustness improvement over TrustMark; it is a better lesion-aware operating point than the direct mask-scaling control.
+
+\subsection{Proxy and Learned Segmenter Audit}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_main_roi_proxy_boxes.pdf}
+    \caption{Per-image ROI and proxy distributions. LCDP reduces ROI distortion but slightly worsens deterministic and learned proxy stability relative to plain scaling.}
+    \label{fig:proxy}
+\end{figure}
+
+Clinical proxy metrics do not support a diagnostic-preservation claim.
+For deterministic proxy drift, LCDP 0.005 has mean Jaccard drop 0.0017 compared with 0.0011 for plain scaling.
+The learned TinyUNet audit is consistent with this caution: the learned clean-IoU delta for LCDP minus plain scaling is -0.0041 with CI [-0.0056, -0.0028], and IoU-drop delta is +0.0005 with CI [0.0003, 0.0007].
+The magnitude is small, but the direction is not favorable.
+We therefore report this as a limitation and do not claim clinical safety.
+
+\subsection{Ablations}
+
+The candidate pool uses 72 LCDP candidates per image and 372 evaluated candidate rows when thresholds and controls are counted.
+The proxy threshold controls the robustness/background trade-off: increasing the threshold from 0.001 to 0.01 raises JPEG-70 decode from 0.58 to 0.80, while background MSE rises from 0.7442 to 0.8487.
+The soft ROI map is also important.
+Replacing the soft map with a hard binary mask slightly lowers ROI MSE, but reduces JPEG-70 decode by 0.04 for plain scaling and 0.06 for LCDP 0.005, while slightly worsening background/global quality.
+This justifies soft boundary handling as a robustness-preserving design choice, not merely a visual smoothing detail.
+
+\subsection{Generated Dermoscopy Scope}
+
+We stage a bounded Cancer-Net SCa-Synth subset with 25 generated dermoscopy images~\cite{tai2024cancernetscasynthopenaccess}.
+The public staged repository provides generated images but no segmentation masks, so pseudo masks are deterministic color/threshold masks derived from the clean images.
+This check is therefore about generated-image applicability only.
+On this subset, LCDP 0.005 versus plain scaling improves clean decode by 0.04, JPEG-70 decode by 0.08, and pseudo-ROI MSE by -0.0156, while increasing background MSE by 0.6106 and lowering PSNR by 1.6266 dB.
+The result prevents the generated-image framing from being purely rhetorical, but it does not strengthen the clinical preservation claim.
+
+\subsection{Qualitative Evidence}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_main_residual_heatmap_grid.pdf}
+    \caption{Residual heatmaps from the validation100 package. The visualization supports the ROI/RONI trade-off: lesion residuals are reduced, while more residual energy can appear outside the lesion.}
+    \label{fig:residuals}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig_main_lesion_boundary_zoom_panel.pdf}
+    \caption{Lesion-boundary zoom panels for audited validation examples. These panels are qualitative audit evidence only and do not replace proxy or learned segmenter metrics.}
+    \label{fig:zooms}
+\end{figure}

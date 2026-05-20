@@ -1,0 +1,21 @@
+{
+  "call_number": 1,
+  "purpose": "smoke32-crossover-claim-gate",
+  "timestamp": "2026-05-09T20:34:00+08:00",
+  "tool": "local_executor_judgment",
+  "model": "codex",
+  "reasoning_effort": "n/a",
+  "files_referenced": [
+    "RESEARCH_BRIEF.md",
+    ".aris/BIBM_STATUS.md",
+    ".aris/TODO_QUEUE.md",
+    "INITIAL_RESULTS_TABLE.md",
+    "METHOD_DESIGN.md",
+    "PAPER_PLAN.md",
+    "/data/wyt/datasets/medtrace-aris/eval/isic_smoke32_crossover_gate/summary.json",
+    "/data/wyt/datasets/medtrace-aris/eval/isic_smoke32_crossover_gate/candidate_crossover.json",
+    "/data/wyt/datasets/medtrace-aris/eval/isic_smoke32_crossover_gate/analysis_full/frontier_summary_jpeg70.md",
+    "review-stage/REAL_MASK_GATE_REVIEW.md"
+  ],
+  "prompt": "Judge whether the completed smoke32 crossover supports the intended redistribution claim. Intended claim: texture-guided redistribution expands the ROI-distortion / decode frontier beyond plain mask scaling. Use the full N=32 summary, candidate crossover surface, and prior Claude reviewer condition that the paper should pivot if the full frontier remains overlapping."
+}

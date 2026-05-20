@@ -1,0 +1,11 @@
+{
+  "call_number": 1,
+  "purpose": "smoke32-crossover-claim-gate",
+  "timestamp": "2026-05-09T20:40:00+08:00",
+  "agent_id": "local-codex-executor",
+  "model": "codex",
+  "duration_ms": 0,
+  "status": "ok",
+  "pending_external_review": false,
+  "external_review_note": "No new Claude call was made because the completed full frontier directly resolved the material uncertainty and matched the prior reviewer-prescribed pivot condition."
+}

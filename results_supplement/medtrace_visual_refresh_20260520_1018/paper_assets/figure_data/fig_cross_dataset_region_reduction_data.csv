@@ -1,0 +1,13 @@
+dataset,method,metric,reduction_percent
+ISIC500,full_medtrace,roi_mse,52.75516816831043
+ISIC500,full_medtrace,boundary_mse,39.178123687288064
+ISIC500,full_medtrace,pdr,19.220309308284612
+ISIC500,full_medtrace_jpeg50_gate,roi_mse,49.3664890803542
+ISIC500,full_medtrace_jpeg50_gate,boundary_mse,35.99831842991914
+ISIC500,full_medtrace_jpeg50_gate,pdr,18.519244937587526
+Kvasir-SEG,full_medtrace,roi_mse,74.96766353169323
+Kvasir-SEG,full_medtrace,boundary_mse,60.769144293511026
+Kvasir-SEG,full_medtrace,pdr,35.20949353414391
+Kvasir-SEG,full_medtrace_jpeg50_gate,roi_mse,73.15153397388792
+Kvasir-SEG,full_medtrace_jpeg50_gate,boundary_mse,58.84986218635709
+Kvasir-SEG,full_medtrace_jpeg50_gate,pdr,33.99733874202776

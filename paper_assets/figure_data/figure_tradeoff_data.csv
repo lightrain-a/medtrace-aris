@@ -1,0 +1,7 @@
+method,roi_mse,jpeg70_edr,infeasible_rate
+vanilla_trustmark,3.504296970488602,0.986,0.0
+dwt_dct_svd,12.203139469018092,0.996,0.0
+dwt_dct_svd_mask_adaptation,1.2201607578026052,0.992,0.0
+naive_mask_adaptation,1.7095889008193756,0.97,0.03
+full_medtrace,1.655599210590332,0.994,0.006
+full_medtrace_jpeg50_gate,1.7743485892091635,0.992,0.008

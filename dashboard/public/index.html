@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ARIS BIBM Console</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <span class="brand-mark">AR</span>
+          <div>
+            <strong>MedTrace ARIS</strong>
+            <small>Research workflow</small>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard pages">
+          <button class="nav-item active" data-view="overview" type="button">
+            <span>01</span><strong>Overview</strong><small>decision state</small>
+          </button>
+          <button class="nav-item" data-view="workflow" type="button">
+            <span>02</span><strong>Workflow</strong><small>queue and stages</small>
+          </button>
+          <button class="nav-item" data-view="experiment" type="button">
+            <span>03</span><strong>Experiment</strong><small>latest run</small>
+          </button>
+          <button class="nav-item" data-view="risks" type="button">
+            <span>04</span><strong>Risks</strong><small>claim blockers</small>
+          </button>
+          <button class="nav-item" data-view="artifacts" type="button">
+            <span>05</span><strong>Artifacts</strong><small>markdown docs</small>
+          </button>
+          <button class="nav-item" data-view="logs" type="button">
+            <span>06</span><strong>Logs</strong><small>debug trail</small>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <span id="sync-state">Sync pending</span>
+          <button id="manual-refresh" class="icon-button" type="button" title="Refresh now" aria-label="Refresh now">↻</button>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Agent workflow monitor</p>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <div class="status-strip">
+            <div class="status-pill">
+              <span>Agent</span>
+              <strong id="agent-pill">Checking</strong>
+            </div>
+            <div class="status-pill">
+              <span>Task State</span>
+              <strong id="status-pill">Loading</strong>
+            </div>
+            <div class="status-pill">
+              <span>Experiment</span>
+              <strong id="experiment-pill">Checking</strong>
+            </div>
+            <div class="status-pill">
+              <span>ETA</span>
+              <strong id="eta-pill">-</strong>
+            </div>
+            <div class="status-pill">
+              <span>Updated</span>
+              <strong id="refreshed-at">-</strong>
+            </div>
+          </div>
+        </header>
+
+        <section class="view active" id="view-overview" data-title="Overview">
+          <div class="focus-board decision-hero">
+            <span id="gate-state">Mission gate</span>
+            <h2 id="phase-label">-</h2>
+            <p id="mission-text">Loading mission...</p>
+          </div>
+
+          <div class="overview-progress">
+            <article class="panel">
+              <div class="panel-title">
+                <span>Usable Result</span>
+                <strong id="result-progress-label">-</strong>
+              </div>
+              <div id="result-progress" class="progress-card"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title">
+                <span>Paper Output</span>
+                <strong id="paper-progress-label">-</strong>
+              </div>
+              <div id="paper-progress" class="progress-card"></div>
+            </article>
+          </div>
+
+          <div class="overview-main">
+            <article class="panel review-panel">
+              <div class="panel-title">
+                <span>Claude Gate</span>
+                <strong id="review-verdict">-</strong>
+              </div>
+              <div id="review-brief" class="review-brief"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title">
+                <span>Attempts Since Review</span>
+                <strong id="attempt-count">-</strong>
+              </div>
+              <div id="attempt-timeline" class="attempt-timeline"></div>
+            </article>
+          </div>
+
+          <div class="overview-main lower">
+            <article class="panel">
+              <div class="panel-title">
+                <span>Run Health</span>
+                <strong id="gate-urgency">-</strong>
+              </div>
+              <div id="decision-panel" class="health-grid"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title">
+                <span>Next Actions</span>
+                <strong id="next-count">-</strong>
+              </div>
+              <ul id="next-action" class="plain-list compact"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-workflow" data-title="Workflow">
+          <div class="workflow-layout">
+            <article class="panel">
+              <div class="panel-title">
+                <span>Stage Map</span>
+                <strong id="workflow-summary">-</strong>
+              </div>
+              <div id="workflow-map" class="workflow-map"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title">
+                <span>Queue Focus</span>
+                <strong id="todo-summary">-</strong>
+              </div>
+              <div class="todo-counts" id="todo-counts"></div>
+              <div id="todo-focus" class="stack"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-experiment" data-title="Experiment">
+          <div class="experiment-layout">
+            <article class="panel">
+              <div class="panel-title">
+                <span>Latest Experiment</span>
+                <strong id="experiment-state">-</strong>
+              </div>
+              <div id="experiment-panel" class="experiment-panel"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title">
+                <span>Run Tail</span>
+                <strong id="experiment-progress-label">-</strong>
+              </div>
+              <pre id="experiment-log"></pre>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-risks" data-title="Risks">
+          <article class="panel evidence-strip">
+            <div class="panel-title">
+              <span>Evidence Snapshot</span>
+              <strong id="evidence-state">-</strong>
+            </div>
+            <div id="evidence-panel" class="evidence-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-title">
+              <span>Prioritized Risks</span>
+              <strong id="risk-count">-</strong>
+            </div>
+            <ul id="blockers" class="risk-list"></ul>
+          </article>
+        </section>
+
+        <section class="view" id="view-artifacts" data-title="Artifacts">
+          <article class="panel artifacts-panel">
+            <div class="panel-title">
+              <span>Artifact Preview</span>
+              <button id="toggle-raw-artifact" class="ghost-button" type="button">Raw Markdown</button>
+            </div>
+            <div class="artifact-browser">
+              <aside>
+                <ul id="artifact-list"></ul>
+              </aside>
+              <section>
+                <div class="preview-meta" id="preview-meta">Select a file</div>
+                <article id="artifact-rendered" class="markdown-preview"></article>
+                <div id="artifact-raw-shell" class="raw-shell hidden">
+                  <pre id="artifact-preview"></pre>
+                </div>
+              </section>
+            </div>
+          </article>
+        </section>
+
+        <section class="view" id="view-logs" data-title="Logs">
+          <div class="logs-layout">
+            <article class="panel">
+              <div class="panel-title">
+                <span>Execution Feed</span>
+                <button id="toggle-raw-events" class="ghost-button" type="button">Raw events</button>
+              </div>
+              <div id="event-stream" class="event-stream"></div>
+              <div id="raw-events-shell" class="raw-shell hidden">
+                <pre id="events-log"></pre>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-title">
+                <span>stderr / Last Message</span>
+                <button id="toggle-raw-stderr" class="ghost-button" type="button">Raw stderr</button>
+              </div>
+              <div id="stderr-summary" class="stack"></div>
+              <div id="raw-stderr-shell" class="raw-shell hidden">
+                <pre id="stderr-log"></pre>
+              </div>
+              <details class="last-message">
+                <summary>Last agent message</summary>
+                <pre id="last-message"></pre>
+              </details>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/app.js"></script>
+  </body>
+</html>

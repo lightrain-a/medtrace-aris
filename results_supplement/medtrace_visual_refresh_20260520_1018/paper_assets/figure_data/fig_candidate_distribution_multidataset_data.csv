@@ -1,0 +1,15 @@
+dataset,candidate_type,selected_count,selected_ratio
+ISIC500,boundary_aware,60,0.12
+ISIC500,energy_redistribution,58,0.116
+ISIC500,lcdp_cap,26,0.052
+ISIC500,lcdp_safe_bg,100,0.2
+ISIC500,naive_mask_adaptation,250,0.5
+ISIC500,none,3,0.006
+ISIC500,vanilla,3,0.006
+Kvasir-SEG,boundary_aware,120,0.12
+Kvasir-SEG,energy_redistribution,74,0.074
+Kvasir-SEG,lcdp_cap,8,0.008
+Kvasir-SEG,lcdp_safe_bg,22,0.022
+Kvasir-SEG,lcdp_texture,1,0.001
+Kvasir-SEG,naive_mask_adaptation,773,0.773
+Kvasir-SEG,none,2,0.002

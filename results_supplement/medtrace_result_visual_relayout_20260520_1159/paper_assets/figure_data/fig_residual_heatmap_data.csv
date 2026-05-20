@@ -1,0 +1,17 @@
+case,image_id,method,mean_residual,p95_residual,shared_vmin,shared_vmax,source_dir
+1,ISIC_0000004,vanilla_trustmark,0.9558262825012207,3.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000004
+1,ISIC_0000004,naive_mask_adaptation,0.7957821488380432,2.3333332538604736,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000004
+1,ISIC_0000004,full_medtrace,0.7957821488380432,2.3333332538604736,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000004
+1,ISIC_0000004,full_medtrace_jpeg50_gate,0.7957821488380432,2.3333332538604736,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000004
+2,ISIC_0000008,vanilla_trustmark,0.8783342242240906,3.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000008
+2,ISIC_0000008,naive_mask_adaptation,0.7214016318321228,2.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000008
+2,ISIC_0000008,full_medtrace,0.7214016318321228,2.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000008
+2,ISIC_0000008,full_medtrace_jpeg50_gate,0.7521489262580872,2.6666667461395264,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000008
+3,ISIC_0000012,vanilla_trustmark,0.8350353240966797,2.6666667461395264,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000012
+3,ISIC_0000012,naive_mask_adaptation,0.7910493016242981,2.3333332538604736,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000012
+3,ISIC_0000012,full_medtrace,0.7910493016242981,2.3333332538604736,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000012
+3,ISIC_0000012,full_medtrace_jpeg50_gate,0.8714396357536316,3.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000012
+4,ISIC_0000015,vanilla_trustmark,0.7740656733512878,2.3333332538604736,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000015
+4,ISIC_0000015,naive_mask_adaptation,0.6738418936729431,2.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000015
+4,ISIC_0000015,full_medtrace,0.6738414764404297,2.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000015
+4,ISIC_0000015,full_medtrace_jpeg50_gate,1.3699268102645874,3.0,0.0,4.0,/data/wyt/datasets/medtrace-aris/eval/medtrace_bibm_isic500_v3_baselines_q_bch5_60/shard0/audit/ISIC_0000015

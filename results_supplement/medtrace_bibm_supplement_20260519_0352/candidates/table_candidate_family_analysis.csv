@@ -1,0 +1,9 @@
+candidate_type,generated_count,clean_pass_count,jpeg70_pass_count,default_gate_pass_count,selected_count,selected_ratio,roi_mse_mean,boundary_mse_mean,pdr_mean,interpretation
+naive_mask_adaptation,5000,2549,2291,2255,250,0.5,1.3984559282301037,1.4694246458350755,0.30796332228705575,safe candidate / simple ROI attenuation
+energy_redistribution,10000,5074,4547,4472,58,0.116,1.4356834518543244,1.639613293929497,0.25548852323613574,non-protected compensation candidate
+boundary_aware,5000,2639,2389,2360,60,0.12,1.4347930385075527,1.7656639759527535,0.3061677679363656,boundary protection candidate
+lcdp_cap,3000,2793,2629,2619,26,0.052,2.7776560754311013,2.309725033593986,0.3927203664491282,residual magnitude cap candidate
+lcdp_texture,3000,2793,2631,2620,0,0.0,2.7780674797781186,2.31219465640799,0.39270001092839324,"texture-aware residual placement candidate; gate-passed but score-dominated by lower protected-distortion candidates, so selected_count=0 does not imply decode failure"
+lcdp_safe_bg,6000,5520,5148,5132,100,0.2,2.7095211129342593,1.98867706528471,0.39312588276767246,safe background placement candidate
+vanilla,500,500,493,493,3,0.006,3.5042969704886024,2.5212044869901082,0.4231378066821066,unchanged backbone residual
+none,0,0,0,0,3,0.006,,,,infeasible final selection

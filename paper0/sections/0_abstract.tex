@@ -1,0 +1,7 @@
+Robust invisible watermarking is a practical route for provenance tracking in AI-generated medical images, but generic post-hoc watermarkers spend distortion budget without regard to clinically important regions.
+This paper studies whether a frozen robust watermarker can be adapted after generation to reduce lesion-region distortion while preserving useful payload recovery.
+We introduce a decode-gated lesion/JND controller around TrustMark: it forms residual candidates by attenuating watermark energy inside a lesion mask, allowing bounded background compensation, and selecting only candidates that satisfy clean and attack decode gates.
+On 100 ISIC 2018 dermoscopy images, the selected operating point improves JPEG-70 exact decode by 0.20 over plain lesion-mask scaling at matched clean decode, while reducing lesion ROI MSE by 0.045 with a 95\% bootstrap interval of [-0.075, -0.014].
+The gain is a trade-off, not a safety guarantee: background MSE increases by 0.237, PSNR drops by 0.703 dB, and deterministic and learned lesion-proxy stability are slightly worse than plain scaling.
+A bounded Cancer-Net SCa-Synth check confirms that the pipeline runs on generated dermoscopy images, but uses pseudo masks only.
+These results support a conditional BIBM method/application claim: decode-gated post-hoc adaptation can improve a lesion-ROI robustness operating point, provided the background and proxy costs are reported explicitly.

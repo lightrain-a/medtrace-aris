@@ -1,0 +1,22 @@
+% Auto-generated Kvasir external-modality snippet.
+\paragraph{External GI endoscopy validation.}
+We additionally evaluate Kvasir-SEG, a gastrointestinal endoscopy polyp segmentation dataset with real protected polyp masks. This experiment tests whether the MedTrace residual-adaptation trend transfers to a second 2D RGB medical modality; it is not a full repeated baseline suite.
+
+\begin{table}[t]
+\centering
+\caption{Kvasir-SEG external-modality validation. Lower ROI MSE, boundary MSE, and PDR are better.}
+\label{tab:kvasir_external}
+\begin{tabular}{lcccccc}
+\toprule
+Method & Clean & JPEG70 & JPEG50 & ROI MSE & Boundary MSE & PDR \\
+\midrule
+Vanilla & 1.000 & 0.997 & 0.996 & 4.799 & 2.803 & 0.248 \\
+Naive & 0.998 & 0.998 & 0.792 & 1.283 & 1.112 & 0.166 \\
+MedTrace & 0.998 & 0.998 & 0.739 & 1.201 & 1.100 & 0.161 \\
+MedTrace-J50 & 0.997 & 0.997 & 0.997 & 1.288 & 1.154 & 0.164 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Limitations.}
+If observed, Kvasir-SEG supports that the protected-region distortion reduction and gate-controlled trade-off trend also appears on GI endoscopy. It does not establish universal cross-modality robustness, clinical safety, diagnosis preservation, or all-attack robustness.

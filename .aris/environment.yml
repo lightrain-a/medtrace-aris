@@ -1,0 +1,29 @@
+name: aris-medtrace
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - pillow
+  - tqdm
+  - pyyaml
+  - jupyter
+  - pytorch
+  - torchvision
+  - torchaudio
+  - pytorch-cuda=12.1
+  - pip:
+      - opencv-python
+      - scikit-image
+      - invisible-watermark==0.2.0
+      - PyWavelets==1.8.0
+      - lpips
+      - piq

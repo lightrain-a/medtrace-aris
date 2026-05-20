@@ -1,0 +1,59 @@
+.venv/
+.venv-medtrace/
+__pycache__/
+*.pyc
+*.pyo
+
+# Local datasets, archives, and downloads
+data/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.gz
+*.bz2
+*.xz
+*.7z
+*.part
+
+# Logs, runtime state, and editor noise
+logs/
+*.log
+*.out
+*.err
+*.pid
+*.meta
+.aris/runs/
+.aris/meta/
+.aris/backups/
+.aris/restore_safety/
+.aris/*_state.json
+.aris/*_eta.json
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Model weights, checkpoints, and generated binaries
+**/checkpoint-*/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+
+# Python packaging and cache artifacts
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+build/
+dist/
+
+# External baseline checkouts are kept local unless added as real submodules.
+external_candidates/InvisMark/
+external_candidates/invisible-watermark/
+external_candidates/trustmark/

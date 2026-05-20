@@ -1,0 +1,13 @@
+dataset,method,Method,JPEG90,JPEG70,JPEG50,Blur,Noise,Resize,Crop,Contrast,HistEq
+ISIC500,vanilla_trustmark,Vanilla,0.99,0.986,0.982,0.996,0.998,0.998,1.0,0.994,0.554
+ISIC500,naive_mask_adaptation,Naive,0.906,0.97,0.644,0.954,0.932,0.952,0.952,0.914,0.206
+ISIC500,dwt_dct_svd,DWT,1.0,0.996,0.854,1.0,1.0,1.0,0.0,0.788,0.142
+ISIC500,dwt_dct_svd_mask_adaptation,DWT+Mask,1.0,0.992,0.81,1.0,1.0,1.0,0.0,0.756,0.026
+ISIC500,full_medtrace,MedTrace,0.894,0.994,0.6,0.97,0.924,0.962,0.958,0.912,0.188
+ISIC500,full_medtrace_jpeg50_gate,MedTrace-J50,0.936,0.992,0.992,0.982,0.97,0.98,0.982,0.942,0.222
+Kvasir-SEG,vanilla_trustmark,Vanilla,1.0,0.997,0.996,1.0,1.0,1.0,1.0,0.998,0.987
+Kvasir-SEG,naive_mask_adaptation,Naive,0.968,0.998,0.792,0.989,0.972,0.992,0.99,0.896,0.759
+Kvasir-SEG,dwt_dct_svd,DWT,1.0,0.992,0.934,1.0,1.0,1.0,0.0,0.653,0.094
+Kvasir-SEG,dwt_dct_svd_mask_adaptation,DWT+Mask,1.0,0.984,0.893,1.0,1.0,1.0,0.0,0.524,0.072
+Kvasir-SEG,full_medtrace,MedTrace,0.956,0.998,0.739,0.986,0.951,0.982,0.984,0.867,0.731
+Kvasir-SEG,full_medtrace_jpeg50_gate,MedTrace-J50,0.976,0.997,0.997,0.987,0.976,0.988,0.987,0.92,0.774

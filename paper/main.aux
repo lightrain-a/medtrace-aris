@@ -1,0 +1,86 @@
+\relax 
+\citation{frid2018gan,roentgen}
+\citation{medsign}
+\citation{trustmark,stablesignature,treering}
+\citation{medicalwatermarksurvey,medsign}
+\citation{stablesignature,treering,medsign}
+\citation{wam}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\citation{trustmark,stablesignature,treering}
+\citation{cox1997secure,liu2002svd}
+\citation{hidden,stegastamp,mbrs,trustmark}
+\citation{stablesignature,treering,medsign}
+\citation{wam}
+\citation{medicalwatermarksurvey}
+\citation{miadmark}
+\citation{medsign}
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-A}}Medical Image Provenance and Robust Watermarking}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {II-B}}Medical Watermarking and Protected-region Adaptation}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {III}Motivation and Problem Formulation}{2}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-A}}Why Post-Hoc Medical Provenance?}{2}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Overview of MedTrace. A frozen watermark backbone first produces an initial watermarked image and residual. MedTrace{} then builds a protected-region-aware candidate residual pool, applies a decode gate using the frozen decoder, and selects the feasible candidate with the lowest protected-region distortion. The encoder, decoder, payload, and error-correction code remain unchanged.}}{3}{}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:method_overview}{{1}{3}{}{figure.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-B}}Design Goals}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-C}}Problem Formulation}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Threat and Scope}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {IV}Method}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-A}}Overview}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-B}}Problem Setup and Notation}{3}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-C}}Protected and Boundary Regions}{4}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-D}}Candidate Residual Pool}{4}{}\protected@file@percent }
+\newlabel{alg:medtrace}{{1}{4}{}{algorithm.1}{}}
+\citation{trustmark,trustmarkrepo}
+\citation{isic}
+\citation{blindwatermarkrepo}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-E}}Decode-Constrained Selection}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-F}}Fixed Configuration and Reproducibility}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {IV-G}}JPEG50-Gated Variant}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {V}Experiments}{5}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-A}}Experimental Setup}{5}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Main results on ISIC500. Lower ROI MSE, boundary MSE, and PDR indicate lower protected-region distortion. Full MedTrace{} uses the clean+JPEG70 gate; MedTrace-J50{} uses the clean+JPEG70+JPEG50 gate.}}{6}{}\protected@file@percent }
+\newlabel{tab:main}{{I}{6}{}{table.1}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces JPEG50 gate trade-off on ISIC500.}}{6}{}\protected@file@percent }
+\newlabel{tab:j50}{{II}{6}{}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-B}}What Is and Is Not Optimized}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-C}}Main Baseline Comparison}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-D}}Qualitative Residual Allocation}{6}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-E}}Robustness--Distortion Trade-off}{6}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Qualitative residual heatmaps. The visualization shows protected-region residual allocation only; it is not a clinical preservation evaluation.}}{7}{}\protected@file@percent }
+\newlabel{fig:heatmap}{{2}{7}{}{figure.2}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Robustness--distortion trade-off. A stricter JPEG50 gate moves MedTrace{} toward higher JPEG50 robustness at a measured protected-region distortion cost.}}{7}{}\protected@file@percent }
+\newlabel{fig:tradeoff}{{3}{7}{}{figure.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-F}}Candidate Selection Analysis}{7}{}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Candidate selection distribution for default MedTrace{} on ISIC500.}}{7}{}\protected@file@percent }
+\newlabel{tab:candidates}{{III}{7}{}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-G}}Held-Out Robustness}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-H}}Generated-Image Case Study}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {V-I}}Supplementary Prediction-Consistency Audit}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Discussion and Limitations}{7}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-A}}What the Results Support}{7}{}\protected@file@percent }
+\bibcite{cox1997secure}{1}
+\bibcite{liu2002svd}{2}
+\bibcite{hidden}{3}
+\bibcite{stegastamp}{4}
+\bibcite{mbrs}{5}
+\bibcite{trustmark}{6}
+\bibcite{trustmarkrepo}{7}
+\bibcite{blindwatermarkrepo}{8}
+\bibcite{stablesignature}{9}
+\bibcite{treering}{10}
+\bibcite{wam}{11}
+\bibcite{medicalwatermarksurvey}{12}
+\bibcite{miadmark}{13}
+\bibcite{medsign}{14}
+\bibcite{frid2018gan}{15}
+\bibcite{roentgen}{16}
+\bibcite{isic}{17}
+\bibcite{ham10000}{18}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Held-out robustness on ISIC500, measured by EDR. JPEG50 is not part of the default MedTrace{} gate. Rotation remains unsupported under the current protocol.}}{8}{}\protected@file@percent }
+\newlabel{tab:robust_summary}{{IV}{8}{}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-B}}Computational Cost}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {VI-C}}What the Results Do Not Support}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {VII}Conclusion}{8}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{References}{8}{}\protected@file@percent }
+\gdef \@abspage@last{8}

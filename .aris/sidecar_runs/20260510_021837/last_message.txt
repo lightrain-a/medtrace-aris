@@ -1,0 +1,10 @@
+Completed one bounded sidecar action: reconciled stale 232 runtime records against tmux/pgrep/progress evidence.
+
+What changed:
+- Updated [.aris/EXECUTION_SNAPSHOT.md](/home/wyt/code/medtrace-aris/.aris/EXECUTION_SNAPSHOT.md:14): `validation100` is active at `67/100`; main `t030_div2k32_parallel_232` is `complete` `32/32`; secondary T030 runs remain stale partials.
+- Updated [.aris/TODO_QUEUE.md](/home/wyt/code/medtrace-aris/.aris/TODO_QUEUE.md:46): `T030` stays `DOING`, but for result analysis / CLIC-MetFace staging, not because a 232 tmux job is active.
+- Updated [.aris/BIBM_STATUS.md](/home/wyt/code/medtrace-aris/.aris/BIBM_STATUS.md:521): added Round 7.13 reconciliation log and current process evidence.
+- Updated [.aris/remote_gpu_jobs.md](/home/wyt/code/medtrace-aris/.aris/remote_gpu_jobs.md:25): marked main DIV2K32 T030 as `COMPLETE`; the 02:09 row now says validation is running while T030 is complete.
+- Patched [.aris/update_execution_snapshot.sh](/home/wyt/code/medtrace-aris/.aris/update_execution_snapshot.sh:72) so completed progress files stay `complete` instead of being mislabeled `stale-partial/complete`.
+
+No long experiments were started, stopped, migrated, or duplicated. Claude review was not invoked because no method or claim boundary changed.

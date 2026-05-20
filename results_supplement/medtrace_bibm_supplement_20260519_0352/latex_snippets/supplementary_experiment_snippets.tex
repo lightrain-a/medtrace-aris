@@ -1,0 +1,17 @@
+% Auto-generated MedTrace supplemental experiment snippets.
+% Use selectively; verify placement and wording in the main paper.
+
+\paragraph{Statistical significance.}
+We performed paired statistical analysis over ISIC500 using 10000 bootstrap resamples for confidence intervals. Compared with vanilla TrustMark, MedTrace changed ROI MSE by -1.84 (95\% CI [-1.95, -1.74], Wilcoxon p=1.63e-82) and boundary MSE by -0.987 (95\% CI [-1.07, -0.905], Wilcoxon p=1.07e-78). Binary EDR metrics were analyzed with paired mean differences, bootstrap confidence intervals, and McNemar/binomial tests when discordant pairs were available.
+
+\paragraph{Feasibility sensitivity analysis.}
+Infeasible samples are reported explicitly. As a sensitivity analysis, we also compute all-sample protected-region metrics by imputing infeasible MedTrace outputs with the corresponding vanilla TrustMark residual metrics. This check preserves the qualitative trend and makes the feasible-only averaging rule transparent.
+
+\paragraph{Runtime and candidate cost.}
+MedTrace performs deterministic post-hoc candidate selection. Its computational cost scales linearly with the number of residual candidates and the number of gate attacks. In ISIC500 v3, the candidate pool contains a fixed set of candidate families and the average number of candidates passing the default gate is reported separately. We view this as an offline provenance-adaptation cost rather than a real-time inference claim.
+
+\paragraph{Baseline scope.}
+WAM and MedSign are treated as strong related work rather than direct experimental baselines. WAM studies localized-message watermarking with its own embedder/extractor and localized message protocol, while MedSign is a generator-internal medical synthesis watermarking method that relies on diffusion cross-attention and LDM decoder optimization. MedTrace instead targets exported images with a frozen backbone and a single provenance payload, making these systems protocol-mismatched for direct replacement baselines.
+
+\paragraph{Prediction consistency.}
+No validated dermoscopy classifier checkpoint with matching class definitions and inference code was available for this supplement. The existing ImageNet-ResNet18 audit should be interpreted only as a weak stress proxy. These results do not establish clinical safety, diagnosis preservation, or all-attack robustness.

@@ -1,0 +1,8 @@
+Completed one sidecar action: reconciled stopped T030 secondary runs as stale partials.
+
+Changed:
+- [.aris/SIDECAR_TASKS.md](/home/wyt/code/medtrace-aris/.aris/SIDECAR_TASKS.md)
+- [.aris/EXECUTION_SNAPSHOT.md](/home/wyt/code/medtrace-aris/.aris/EXECUTION_SNAPSHOT.md)
+- [.aris/logs/rounds/2026-05-10_0406_sidecar-t030-stale-reconcile.md](/home/wyt/code/medtrace-aris/.aris/logs/rounds/2026-05-10_0406_sidecar-t030-stale-reconcile.md)
+
+Evidence checked on `232`: no MedTrace tmux sessions and no matching evaluator process beyond the check command itself. I did not launch, stop, migrate, or duplicate any experiment. Final marker check found no remaining `stale-partial/running` or stale sidecar-launch text in the compact files.

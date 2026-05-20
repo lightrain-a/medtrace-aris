@@ -1,0 +1,8 @@
+Completed one bounded sidecar action: reconciled compact state against fresh 232 process evidence.
+
+Changed:
+- [.aris/EXECUTION_SNAPSHOT.md](/home/wyt/code/medtrace-aris/.aris/EXECUTION_SNAPSHOT.md): now records `sidecar-reconciled`, no durable MedTrace session on 232, `validation100` complete, and T030 secondaries stale partials.
+- [.aris/SIDECAR_TASKS.md](/home/wyt/code/medtrace-aris/.aris/SIDECAR_TASKS.md): added the 2026-05-10T12:07:26+08:00 process-check note.
+- [.aris/logs/rounds/2026-05-10_1207_sidecar-232-reconcile.md](/home/wyt/code/medtrace-aris/.aris/logs/rounds/2026-05-10_1207_sidecar-232-reconcile.md): added the concise round log.
+
+Evidence: `tmux ls` on 232 showed no sessions; targeted `pgrep` only matched the check command itself. No experiments were launched, stopped, migrated, or duplicated. No Claude review was invoked because the claim boundary did not change.

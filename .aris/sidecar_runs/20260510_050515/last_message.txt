@@ -1,0 +1,8 @@
+Reconciled the sidecar state for T030.
+
+Changed:
+- `.aris/SIDECAR_TASKS.md`
+- `.aris/EXECUTION_SNAPSHOT.md`
+- `.aris/logs/rounds/2026-05-10_0507_sidecar-t030-stale-reconcile.md`
+
+What changed: the secondary T030 DIV2K32 partial runs are now marked `stale-partial/stopped` instead of `stale-partial/running`. Evidence from `ssh 232` showed no tmux sessions and no matching MedTrace Python processes. No experiments were launched, stopped, migrated, or duplicated, and no claim boundary changed, so I did not invoke Claude review.

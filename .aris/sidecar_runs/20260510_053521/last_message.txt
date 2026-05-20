@@ -1,0 +1,10 @@
+Completed one sidecar action: reconciled stale T030 secondary status.
+
+Changed:
+- [.aris/update_execution_snapshot.sh](/home/wyt/code/medtrace-aris/.aris/update_execution_snapshot.sh): inactive non-complete `running` progress now renders as `stale-partial/stopped`, with an added output-dir process check for non-tmux workers.
+- [.aris/EXECUTION_SNAPSHOT.md](/home/wyt/code/medtrace-aris/.aris/EXECUTION_SNAPSHOT.md) and [.aris/SIDECAR_TASKS.md](/home/wyt/code/medtrace-aris/.aris/SIDECAR_TASKS.md): secondary T030 rows now say `stale-partial/stopped`.
+- [.aris/logs/rounds/2026-05-10_0536_sidecar_t030_stale_status.md](/home/wyt/code/medtrace-aris/.aris/logs/rounds/2026-05-10_0536_sidecar_t030_stale_status.md): concise round log added.
+
+Evidence checked: `232` had no MedTrace tmux session and no active TrustMark benchmark worker; the only process match was the verification command itself. No experiments were started, stopped, migrated, or duplicated, and no output directories were touched.
+
+Verification note: `bash -n` initially caught a shell quoting issue in the generator edit; I fixed that quoting but did not run another command so the round stayed inside the hard shell-command budget.
